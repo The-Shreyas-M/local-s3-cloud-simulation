@@ -1,0 +1,16 @@
+# Start LocalStack with Network Access enabled
+docker run --rm -it -p 4566:4566 -p 4510-4559:4510-4559 -e HOSTNAME_EXTERNAL=0.0.0.0 localstack/localstack
+
+# 1. Fake AWS Credentials (Input 'test' for everything)
+aws configure
+
+# 2. Create the Storage Bucket (The "Folder" in the Cloud)
+aws --endpoint-url=http://localhost:4566 s3 mb s3://my-lab-bucket
+OR
+aws --endpoint-url=http://localhost:4566 --region us-east-1 s3 mb s3://my-lab-bucket
+
+# 1. Install dependencies (if not already done)
+pip install streamlit boto3
+
+# 2. Run the App (Listening to the whole network)
+streamlit run app.py --server.address 0.0.0.0
